@@ -41,7 +41,7 @@ pipeline {
                 mail to: "$EMAIL",
                      subject: "Jenkins Pipeline Notification",
                      body: "The Jenkins pipeline has completed successfully. The Docker container is running on port $PORT.",
-                    
+                    echo "Email notification sent to $EMAIL"
             }
         }
         
