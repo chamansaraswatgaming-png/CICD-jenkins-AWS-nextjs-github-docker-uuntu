@@ -8,13 +8,12 @@ pipeline {
 
     environment {
         CONTAINER_NAME = 'nextjs-app-container'
-        IMAGAE_NAME = 'nextjs-app'
+        IMAGE_NAME = 'nextjs-app'
         EMAIL = "chamansaraswatgaming@gmail.com"
         PORT = "3000"
     }
 
     stages {
-
 
         stage('clone Repository') {
             steps {
@@ -23,7 +22,7 @@ pipeline {
         }
         stage('Build Docker Image') {
             steps {
-                sh 'docker build -t $IMAGAE_NAME .'
+                sh 'docker build -t $IMAGE_NAME .'
             }
         }
         stage('stop and remove existing container') {
@@ -34,7 +33,7 @@ pipeline {
         }
         stage('Run Docker Container') {
             steps {
-                sh 'docker run -d --name $CONTAINER_NAME -p $PORT:$PORT $IMAGAE_NAME'
+                sh 'docker run -d --name $CONTAINER_NAME -p $PORT:$PORT $IMAGE_NAME'
             }
         }
         stage('send email notification') {
